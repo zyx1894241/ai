@@ -1,0 +1,90 @@
+<svg width="600" height="300" viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义渐变 -->
+  <defs>
+    <linearGradient id="blueGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4a90e2" />
+      <stop offset="100%" stop-color="#2980b9" />
+    </linearGradient>
+    <linearGradient id="greenGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2ecc71" />
+      <stop offset="100%" stop-color="#27ae60" />
+    </linearGradient>
+    <linearGradient id="orangeGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#e67e22" />
+      <stop offset="100%" stop-color="#d35400" />
+    </linearGradient>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="600" height="300" fill="#f9f9f9" rx="5" ry="5" />
+  
+  <!-- 标题 -->
+  <text x="300" y="30" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#333" text-anchor="middle">
+    YOLOv8 工作流程
+  </text>
+  
+  <!-- 1. 图像输入 -->
+  <g transform="translate(100, 70)">
+    <rect width="120" height="80" fill="#ecf0f1" stroke="#bdc3c7" stroke-width="2" rx="3" ry="3" />
+    <text x="60" y="110" font-family="Arial, sans-serif" font-size="14" fill="#7f8c8d" text-anchor="middle">
+      输入图像
+    </text>
+    <!-- 模拟油滴 -->
+    <circle cx="40" cy="90" r="6" fill="#e74c3c" opacity="0.7" />
+    <circle cx="70" cy="80" r="8" fill="#e74c3c" opacity="0.7" />
+    <circle cx="90" cy="95" r="5" fill="#e74c3c" opacity="0.7" />
+  </g>
+  
+  <!-- 2. CNN特征提取 -->
+  <g transform="translate(260, 70)">
+    <rect width="120" height="80" fill="url(#blueGradient)" rx="3" ry="3" />
+    <text x="60" y="60" font-family="Arial, sans-serif" font-size="14" fill="white" text-anchor="middle">
+      CNN特征提取
+    </text>
+    <!-- 简化的网络表示 -->
+    <rect x="20" y="70" width="15" height="15" fill="rgba(255,255,255,0.8)" rx="2" ry="2" />
+    <rect x="40" y="70" width="15" height="15" fill="rgba(255,255,255,0.8)" rx="2" ry="2" />
+    <rect x="60" y="70" width="15" height="15" fill="rgba(255,255,255,0.8)" rx="2" ry="2" />
+    <rect x="80" y="70" width="15" height="15" fill="rgba(255,255,255,0.8)" rx="2" ry="2" />
+  </g>
+  
+  <!-- 3. 目标检测 -->
+  <g transform="translate(420, 70)">
+    <rect width="120" height="80" fill="url(#greenGradient)" rx="3" ry="3" />
+    <text x="60" y="60" font-family="Arial, sans-serif" font-size="14" fill="white" text-anchor="middle">
+      目标检测输出
+    </text>
+    <!-- 检测框 -->
+    <rect x="30" y="70" width="20" height="20" fill="none" stroke="white" stroke-width="2" />
+    <rect x="70" y="75" width="15" height="15" fill="none" stroke="white" stroke-width="2" />
+  </g>
+  
+  <!-- 连接线和箭头 -->
+  <path d="M220,110 L260,110" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)" />
+  <path d="M380,110 L420,110" stroke="#34495e" stroke-width="2" marker-end="url(#arrowhead)" />
+  
+  <!-- 箭头定义 -->
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#34495e" />
+    </marker>
+  </defs>
+  
+  <!-- 动态效果：流动的数据点 -->
+  <circle cx="100" cy="110" r="4" fill="#3498db">
+    <animate attributeName="cx" values="100;420" dur="3s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;1;0" dur="3s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="100" cy="110" r="4" fill="#3498db">
+    <animate attributeName="cx" values="100;420" dur="3s" begin="0.5s" repeatCount="indefinite" />
+    <animate attributeName="opacity" values="0;1;0" dur="3s" begin="0.5s" repeatCount="indefinite" />
+  </circle>
+  
+  <!-- 4. 性能指标 -->
+  <g transform="translate(300, 190)">
+    <rect width="400" height="60" fill="rgba(52, 152, 219, 0.1)" stroke="rgba(52, 152, 219, 0.5)" stroke-width="1" rx="3" ry="3" />
+    <text x="0" y="20" font-family="Arial, sans-serif" font-size="12" fill="#2c3e50" dominant-baseline="middle">
+      性能: 8ms/帧 | 准确率: 95% | 抗干扰性: 高
+    </text>
+  </g>
+</svg>

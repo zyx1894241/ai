@@ -1,0 +1,407 @@
+/* 油滴系统页面样式 */
+.oil-droplet-system-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #ffffff;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+.fade-in {
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.system-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(45deg, #64ffda, #00bcd4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.system-subtitle {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #b8e1f8;
+  margin-bottom: 3rem;
+}
+
+/* 导航标签 */
+.navigation-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  flex-wrap: wrap;
+}
+
+.nav-tab {
+  padding: 0.8rem 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.nav-tab:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 200, 255, 0.2);
+}
+
+.nav-tab.active {
+  background: linear-gradient(45deg, #00bcd4, #2196f3);
+  color: white;
+  border-color: #00bcd4;
+  box-shadow: 0 4px 20px rgba(0, 188, 212, 0.4);
+}
+
+/* 内容区域 */
+.content-area {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* 概览部分 */
+.overview-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.overview-card, .key-functions {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.overview-card:hover, .key-functions:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 200, 255, 0.1);
+}
+
+.overview-card h3, .key-functions h3, .system-architecture h3 {
+  color: #64ffda;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.overview-card p, .key-functions p {
+  line-height: 1.6;
+  color: #e0e0e0;
+}
+
+.key-functions ul {
+  list-style-type: none;
+  padding: 0;
+}
+
+.key-functions li {
+  padding: 0.5rem 0;
+  padding-left: 1.5rem;
+  position: relative;
+  color: #e0e0e0;
+}
+
+.key-functions li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #00bcd4;
+  font-weight: bold;
+}
+
+/* 系统架构图 */
+.system-architecture {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.architecture-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 2rem 0;
+}
+
+.arch-layer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.arch-label {
+  color: #00bcd4;
+  font-weight: bold;
+  margin-bottom: 0.5rem;
+}
+
+.arch-item {
+  background: rgba(0, 188, 212, 0.1);
+  border: 1px solid rgba(0, 188, 212, 0.3);
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  margin: 0.2rem;
+  color: #ffffff;
+  text-align: center;
+  display: inline-block;
+  min-width: 120px;
+}
+
+.arch-arrow {
+  font-size: 1.5rem;
+  color: #64ffda;
+  margin: 0.5rem 0;
+}
+
+/* 功能特点部分 */
+.features-section {
+  padding: 2rem 0;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 200, 255, 0.2);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #00bcd4;
+}
+
+.feature-title {
+  color: #64ffda;
+  margin-bottom: 1rem;
+  font-size: 1.3rem;
+}
+
+.feature-description {
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* 工作流程部分 */
+.workflow-section {
+  padding: 2rem 0;
+}
+
+.workflow-steps {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.workflow-step {
+  display: flex;
+  margin-bottom: 3rem;
+  position: relative;
+}
+
+.step-number {
+  background: linear-gradient(45deg, #00bcd4, #2196f3);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  margin-right: 2rem;
+  flex-shrink: 0;
+  z-index: 1;
+}
+
+.step-content {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.step-content h4 {
+  color: #64ffda;
+  margin-bottom: 0.5rem;
+}
+
+.step-content p {
+  color: #e0e0e0;
+}
+
+.step-connector {
+  position: absolute;
+  left: 25px;
+  top: 50px;
+  width: 2px;
+  height: calc(100% + 3rem);
+  background: linear-gradient(to bottom, #00bcd4 0%, #2196f3 100%);
+}
+
+/* 技术栈部分 */
+.tech-section {
+  padding: 2rem 0;
+}
+
+.tech-stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+.tech-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 1.5rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.tech-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px rgba(0, 200, 255, 0.15);
+}
+
+.tech-name {
+  color: #64ffda;
+  margin-bottom: 0.5rem;
+  font-size: 1.2rem;
+}
+
+.tech-description {
+  color: #e0e0e0;
+}
+
+.python-code-info {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 2rem;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.python-code-info h3 {
+  color: #64ffda;
+  margin-bottom: 1rem;
+}
+
+.python-code-info p {
+  color: #e0e0e0;
+  margin-bottom: 1rem;
+}
+
+.python-code-info ul {
+  color: #e0e0e0;
+}
+
+.python-code-info li {
+  margin-bottom: 0.5rem;
+}
+
+.python-code-info strong {
+  color: #64ffda;
+}
+
+/* 底部信息 */
+.system-footer {
+  text-align: center;
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #b0b0b0;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .system-title {
+    font-size: 2rem;
+  }
+  
+  .navigation-tabs {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .nav-tab {
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .workflow-step {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .step-number {
+    margin-right: 0;
+    margin-bottom: 1rem;
+  }
+  
+  .step-connector {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  
+  .arch-item {
+    min-width: 100px;
+    padding: 0.4rem 0.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .oil-droplet-system-container {
+    padding: 1rem;
+  }
+  
+  .system-title {
+    font-size: 1.8rem;
+  }
+  
+  .system-subtitle {
+    font-size: 1rem;
+  }
+  
+  .overview-card, .key-functions, .system-architecture {
+    padding: 1.5rem;
+  }
+  
+  .feature-card, .tech-card {
+    padding: 1.5rem;
+  }
+}

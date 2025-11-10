@@ -1,0 +1,191 @@
+<svg width="900" height="600" viewBox="0 0 900 600" xmlns="http://www.w3.org/2000/svg">
+  <!-- 定义渐变和滤镜 -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a1a2e" />
+      <stop offset="100%" stop-color="#16213e" />
+    </linearGradient>
+    <radialGradient id="neuronGradient" cx="50%" cy="50%" r="50%" fx="50%" fy="50%">
+      <stop offset="0%" stop-color="#4bc0c0" />
+      <stop offset="100%" stop-color="#2c3e50" />
+    </radialGradient>
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="3" dy="3" stdDeviation="4" flood-color="rgba(0,0,0,0.5)" />
+    </filter>
+  </defs>
+
+  <!-- 背景 -->
+  <rect width="900" height="600" fill="url(#bgGradient)" />
+
+  <!-- 标题 -->
+  <text x="450" y="50" font-family="Arial, sans-serif" font-size="28" font-weight="bold" text-anchor="middle" fill="#ffffff">YOLOv8 AI原理 - 卷积神经网络与深度学习</text>
+
+  <!-- 第一部分：CNN网络结构（左侧） -->
+  <text x="225" y="100" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#4bc0c0">一、卷积神经网络 (CNN) 结构</text>
+  
+  <!-- 输入层（3D效果） -->
+  <g transform="translate(100, 130)" filter="url(#shadow)">
+    <!-- 输入层底面 -->
+    <rect x="0" y="0" width="100" height="100" fill="#ff6b6b" opacity="0.8" />
+    <!-- 输入层顶面 -->
+    <rect x="8" y="-8" width="100" height="100" fill="#ff6b6b" opacity="0.9" />
+    <!-- 输入层侧面 -->
+    <polygon points="0,0 8,-8 108,-8 100,0" fill="#ff5252" opacity="0.9" />
+    <polygon points="100,0 108,-8 108,92 100,100" fill="#ff5252" opacity="0.8" />
+    <text x="50" y="55" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white" font-weight="bold">输入图像</text>
+    <text x="50" y="75" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="white">原始像素</text>
+  </g>
+
+  <!-- 卷积层1（3D效果） -->
+  <g transform="translate(100, 280)" filter="url(#shadow)">
+    <rect x="0" y="0" width="100" height="80" fill="#48dbfb" opacity="0.8" />
+    <rect x="8" y="-6" width="100" height="80" fill="#48dbfb" opacity="0.9" />
+    <polygon points="0,0 8,-6 108,-6 100,0" fill="#0abde3" opacity="0.9" />
+    <polygon points="100,0 108,-6 108,74 100,80" fill="#0abde3" opacity="0.8" />
+    <text x="50" y="45" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white" font-weight="bold">卷积层1</text>
+    <text x="50" y="65" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="white">边缘特征</text>
+  </g>
+
+  <!-- 卷积层2（3D效果） -->
+  <g transform="translate(100, 400)" filter="url(#shadow)">
+    <rect x="0" y="0" width="100" height="60" fill="#10ac84" opacity="0.8" />
+    <rect x="8" y="-5" width="100" height="60" fill="#10ac84" opacity="0.9" />
+    <polygon points="0,0 8,-5 108,-5 100,0" fill="#1dd1a1" opacity="0.9" />
+    <polygon points="100,0 108,-5 108,55 100,60" fill="#1dd1a1" opacity="0.8" />
+    <text x="50" y="35" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white" font-weight="bold">卷积层2</text>
+    <text x="50" y="55" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="white">纹理特征</text>
+  </g>
+
+  <!-- 输出层（3D效果） -->
+  <g transform="translate(100, 500)" filter="url(#shadow)">
+    <rect x="0" y="0" width="100" height="40" fill="#feca57" opacity="0.8" />
+    <rect x="8" y="-3" width="100" height="40" fill="#feca57" opacity="0.9" />
+    <polygon points="0,0 8,-3 108,-3 100,0" fill="#ff9ff3" opacity="0.9" />
+    <polygon points="100,0 108,-3 108,37 100,40" fill="#ff9ff3" opacity="0.8" />
+    <text x="50" y="25" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white" font-weight="bold">输出层</text>
+    <text x="50" y="45" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="white">检测结果</text>
+  </g>
+
+  <!-- 连接线和箭头 -->
+  <path d="M150 230 L150 280" stroke="#ffffff" stroke-width="2" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="10" to="0" dur="2s" repeatCount="indefinite" />
+  </path>
+  <polygon points="150 280 145 270 155 270" fill="white" />
+  
+  <path d="M150 360 L150 400" stroke="#ffffff" stroke-width="2" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="10" to="0" dur="2s" begin="1s" repeatCount="indefinite" />
+  </path>
+  <polygon points="150 400 145 390 155 390" fill="white" />
+  
+  <path d="M150 460 L150 500" stroke="#ffffff" stroke-width="2" stroke-dasharray="5,5">
+    <animate attributeName="stroke-dashoffset" from="10" to="0" dur="2s" begin="2s" repeatCount="indefinite" />
+  </path>
+  <polygon points="150 500 145 490 155 490" fill="white" />
+
+  <!-- 第二部分：监督学习流程（中间） -->
+  <text x="450" y="100" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#4bc0c0">二、监督学习流程</text>
+  
+  <!-- 数据标注 -->
+  <g transform="translate(380, 130)" filter="url(#shadow)">
+    <rect x="0" y="0" width="140" height="80" rx="10" fill="#5f27cd" opacity="0.8" />
+    <rect x="5" y="-5" width="140" height="80" rx="10" fill="#5f27cd" opacity="0.9" />
+    <polygon points="0,0 5,-5 145,-5 140,0" fill="#341f97" opacity="0.9" />
+    <polygon points="140,0 145,-5 145,75 140,80" fill="#341f97" opacity="0.8" />
+    <text x="70" y="30" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="white" font-weight="bold">1. 数据标注</text>
+    <text x="70" y="55" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="white">标注边界框与类别</text>
+  </g>
+
+  <!-- 模型预测 -->
+  <g transform="translate(380, 260)" filter="url(#shadow)">
+    <rect x="0" y="0" width="140" height="80" rx="10" fill="#ee5253" opacity="0.8" />
+    <rect x="5" y="-5" width="140" height="80" rx="10" fill="#ee5253" opacity="0.9" />
+    <polygon points="0,0 5,-5 145,-5 140,0" fill="#c44569" opacity="0.9" />
+    <polygon points="140,0 145,-5 145,75 140,80" fill="#c44569" opacity="0.8" />
+    <text x="70" y="30" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="white" font-weight="bold">2. 模型预测</text>
+    <text x="70" y="55" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="white">预测目标位置和类别</text>
+  </g>
+
+  <!-- 误差修正 -->
+  <g transform="translate(380, 390)" filter="url(#shadow)">
+    <rect x="0" y="0" width="140" height="80" rx="10" fill="#0abde3" opacity="0.8" />
+    <rect x="5" y="-5" width="140" height="80" rx="10" fill="#0abde3" opacity="0.9" />
+    <polygon points="0,0 5,-5 145,-5 140,0" fill="#00d2d3" opacity="0.9" />
+    <polygon points="140,0 145,-5 145,75 140,80" fill="#00d2d3" opacity="0.8" />
+    <text x="70" y="30" font-family="Arial, sans-serif" font-size="16" text-anchor="middle" fill="white" font-weight="bold">3. 误差修正</text>
+    <text x="70" y="55" font-family="Arial, sans-serif" font-size="12" text-anchor="middle" fill="white">反向传播调整参数</text>
+  </g>
+
+  <!-- 循环箭头 -->
+  <path d="M450 470 L450 500 L500 520 L450 540 L400 520 L450 500 Z" stroke="#ffffff" stroke-width="2" fill="none">
+    <animate attributeName="stroke-dashoffset" from="50" to="0" dur="3s" repeatCount="indefinite" />
+  </path>
+  <polygon points="450 540 445 530 455 530" fill="white" />
+  <text x="530" y="520" font-family="Arial, sans-serif" font-size="12" fill="white" font-style="italic">循环迭代</text>
+
+  <!-- 第三部分：核心优化技术（右侧） -->
+  <text x="675" y="100" font-family="Arial, sans-serif" font-size="20" font-weight="bold" text-anchor="middle" fill="#4bc0c0">三、核心优化技术</text>
+  
+  <!-- 多尺度特征融合 -->
+  <g transform="translate(600, 130)" filter="url(#shadow)">
+    <rect x="0" y="0" width="150" height="60" rx="8" fill="#ff9ff3" opacity="0.8" />
+    <rect x="4" y="-4" width="150" height="60" rx="8" fill="#ff9ff3" opacity="0.9" />
+    <polygon points="0,0 4,-4 154,-4 150,0" fill="#feca57" opacity="0.9" />
+    <polygon points="150,0 154,-4 154,56 150,60" fill="#feca57" opacity="0.8" />
+    <text x="75" y="35" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white" font-weight="bold">多尺度特征融合</text>
+  </g>
+
+  <!-- 解耦头 -->
+  <g transform="translate(600, 210)" filter="url(#shadow)">
+    <rect x="0" y="0" width="150" height="60" rx="8" fill="#54a0ff" opacity="0.8" />
+    <rect x="4" y="-4" width="150" height="60" rx="8" fill="#54a0ff" opacity="0.9" />
+    <polygon points="0,0 4,-4 154,-4 150,0" fill="#0984e3" opacity="0.9" />
+    <polygon points="150,0 154,-4 154,56 150,60" fill="#0984e3" opacity="0.8" />
+    <text x="75" y="35" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white" font-weight="bold">解耦头设计</text>
+  </g>
+
+  <!-- 数据增强 -->
+  <g transform="translate(600, 290)" filter="url(#shadow)">
+    <rect x="0" y="0" width="150" height="60" rx="8" fill="#10ac84" opacity="0.8" />
+    <rect x="4" y="-4" width="150" height="60" rx="8" fill="#10ac84" opacity="0.9" />
+    <polygon points="0,0 4,-4 154,-4 150,0" fill="#1dd1a1" opacity="0.9" />
+    <polygon points="150,0 154,-4 154,56 150,60" fill="#1dd1a1" opacity="0.8" />
+    <text x="75" y="35" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white" font-weight="bold">数据增强</text>
+  </g>
+
+  <!-- 模型轻量化 -->
+  <g transform="translate(600, 370)" filter="url(#shadow)">
+    <rect x="0" y="0" width="150" height="60" rx="8" fill="#ff6348" opacity="0.8" />
+    <rect x="4" y="-4" width="150" height="60" rx="8" fill="#ff6348" opacity="0.9" />
+    <polygon points="0,0 4,-4 154,-4 150,0" fill="#ee5a24" opacity="0.9" />
+    <polygon points="150,0 154,-4 154,56 150,60" fill="#ee5a24" opacity="0.8" />
+    <text x="75" y="35" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white" font-weight="bold">模型轻量化</text>
+  </g>
+
+  <!-- 非极大值抑制 -->
+  <g transform="translate(600, 450)" filter="url(#shadow)">
+    <rect x="0" y="0" width="150" height="60" rx="8" fill="#5f27cd" opacity="0.8" />
+    <rect x="4" y="-4" width="150" height="60" rx="8" fill="#5f27cd" opacity="0.9" />
+    <polygon points="0,0 4,-4 154,-4 150,0" fill="#341f97" opacity="0.9" />
+    <polygon points="150,0 154,-4 154,56 150,60" fill="#341f97" opacity="0.8" />
+    <text x="75" y="35" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="white" font-weight="bold">非极大值抑制</text>
+  </g>
+
+  <!-- 动态数据流动画 -->
+  <circle cx="150" cy="180" r="5" fill="#4bc0c0">
+    <animate attributeName="cy" from="180" to="280" dur="2s" repeatCount="indefinite" />
+    <animate attributeName="opacity" from="0" to="1" to="0" dur="2s" repeatCount="indefinite" />
+  </circle>
+  <circle cx="150" cy="330" r="5" fill="#4bc0c0">
+    <animate attributeName="cy" from="330" to="400" dur="2s" begin="1s" repeatCount="indefinite" />
+    <animate attributeName="opacity" from="0" to="1" to="0" dur="2s" begin="1s" repeatCount="indefinite" />
+  </circle>
+
+  <!-- 连接三个部分的说明 -->
+  <text x="225" y="550" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#ffffff" font-style="italic">AI的视觉大脑结构</text>
+  <text x="450" y="550" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#ffffff" font-style="italic">AI如何学习识别油滴</text>
+  <text x="675" y="550" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" fill="#ffffff" font-style="italic">AI效率与精度优化技巧</text>
+</svg>

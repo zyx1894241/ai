@@ -1,0 +1,616 @@
+/* 视频处理页面样式 */
+.video-processing-container {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  color: #ffffff;
+  padding: 2rem;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+}
+
+/* 页面标题 */
+.page-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  background: linear-gradient(45deg, #00bcd4, #03a9f4);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  font-weight: 700;
+}
+
+.page-subtitle {
+  font-size: 1.2rem;
+  color: #b8e1f8;
+}
+
+/* 特性介绍部分 */
+.features-section {
+  margin-bottom: 3rem;
+}
+
+.features-section h2 {
+  text-align: center;
+  color: #00bcd4;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.feature-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 188, 212, 0.2);
+}
+
+.feature-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  color: #00bcd4;
+}
+
+.feature-card h3 {
+  color: #64ffda;
+  margin-bottom: 0.5rem;
+  font-size: 1.3rem;
+}
+
+.feature-card p {
+  color: #e0e0e0;
+  line-height: 1.6;
+}
+
+/* 视频处理工作区 */
+.video-workstation-section {
+  margin-bottom: 3rem;
+}
+
+.video-workstation-section h2 {
+  text-align: center;
+  color: #00bcd4;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.video-workstation {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 视频列容器 - 修复左右布局问题 */
+.video-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 20px;
+  padding: 2rem;
+  backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.video-column, .ai-column {
+  display: flex;
+  flex-direction: column;
+}
+
+.video-column h3, .ai-column h3 {
+  color: #64ffda;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.video-container {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* 视频元素样式 */
+.video-container video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background-color: #000;
+  border-radius: 15px;
+}
+
+/* 直接视频元素样式 - 限制大小并确保正确显示 */
+.video-element {
+  width: 100%;
+  max-height: 400px;
+  object-fit: contain;
+  background-color: #000;
+  border-radius: 15px;
+  display: block;
+}
+
+/* 隐藏视频控件 */
+.video-container video::-webkit-media-controls {
+  display: none !important;
+}
+
+.video-container video::-webkit-media-controls-enclosure {
+  display: none !important;
+}
+
+.video-container video::-webkit-media-controls-panel {
+  display: none !important;
+}
+
+.video-container video::-webkit-media-controls-play-button {
+  display: none !important;
+}
+
+.video-container video::-webkit-media-controls-volume-slider {
+  display: none !important;
+}
+
+.video-container video::-webkit-media-controls-mute-button {
+  display: none !important;
+}
+
+.video-container video::-webkit-media-controls-timeline {
+  display: none !important;
+}
+
+.video-container video::-webkit-media-controls-current-time-display {
+  display: none !important;
+}
+
+.video-container video::-webkit-media-controls-time-remaining-display {
+  display: none !important;
+}
+
+.video-container video::-webkit-media-controls-fullscreen-button {
+  display: none !important;
+}
+
+/* Firefox隐藏控件 */
+.video-container video::-moz-range-track {
+  display: none !important;
+}
+
+.video-container video::-moz-range-progress {
+  display: none !important;
+}
+
+.video-container video::-moz-range-thumb {
+  display: none !important;
+}
+
+/* 通用隐藏控件 */
+.video-container video {
+  pointer-events: none;
+}
+
+/* 兼容旧版样式 */
+.video-placeholder, .ai-vision-placeholder {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  border: 2px dashed rgba(255, 255, 255, 0.2);
+  min-height: 400px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.placeholder-content {
+  text-align: center;
+  padding: 2rem;
+}
+
+.placeholder-content p {
+  font-size: 1.2rem;
+  color: #b0b0b0;
+  margin-bottom: 2rem;
+}
+
+/* 按钮样式 */
+.upload-button, .play-button, .pause-button, .reset-button {
+  padding: 0.8rem 1.5rem;
+  margin: 0.5rem;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.upload-button {
+  background: linear-gradient(45deg, #4caf50, #66bb6a);
+  color: white;
+  display: inline-block;
+  text-align: center;
+  margin-top: 10px;
+}
+
+.upload-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
+  background: linear-gradient(45deg, #45a049, #5cb85c);
+}
+
+.upload-button:active:not(:disabled) {
+  transform: translateY(0);
+  background: linear-gradient(45deg, #3d8b40, #4cae4c);
+}
+
+.upload-container {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.upload-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(76, 175, 80, 0.4);
+}
+
+.play-button {
+  background: linear-gradient(45deg, #2196f3, #64b5f6);
+  color: white;
+}
+
+.play-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(33, 150, 243, 0.4);
+}
+
+.pause-button {
+  background: linear-gradient(45deg, #ff9800, #ffb74d);
+  color: white;
+}
+
+.pause-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(255, 152, 0, 0.4);
+}
+
+.reset-button {
+  background: linear-gradient(45deg, #f44336, #ef5350);
+  color: white;
+}
+
+.reset-button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 20px rgba(244, 67, 54, 0.4);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* 进度条 */
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+  margin-top: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00bcd4, #2196f3);
+  border-radius: 5px;
+  transition: width 0.3s ease;
+}
+
+.progress-text {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: white;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* AI处理视图 */
+.vision-content {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.annotated-video {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.processed-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.ai-box {
+  position: absolute;
+  background: rgba(0, 188, 212, 0.3);
+  border: 2px solid #00bcd4;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.6rem;
+  font-weight: bold;
+  color: white;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 0.7; }
+  50% { opacity: 1; }
+  100% { opacity: 0.7; }
+}
+
+/* 日志面板 */
+.logs-panel {
+  flex: 1;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 10px;
+  padding: 1rem;
+  overflow-y: auto;
+}
+
+.logs-panel h4 {
+  color: #64ffda;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+.logs-content {
+  max-height: 150px;
+  overflow-y: auto;
+}
+
+.logs-content p {
+  color: #e0e0e0;
+  font-size: 0.9rem;
+  margin-bottom: 0.5rem;
+  padding: 0.3rem 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 处理原理部分 */
+.processing-principle-section {
+  margin-bottom: 3rem;
+}
+
+.processing-principle-section h2 {
+  text-align: center;
+  color: #00bcd4;
+  margin-bottom: 2rem;
+  font-size: 2rem;
+}
+
+.principle-steps {
+  display: flex;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.principle-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  min-width: 200px;
+  padding: 1.5rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+}
+
+.principle-step:not(:last-child)::after {
+  content: "→";
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  color: #00bcd4;
+  display: none;
+}
+
+.principle-step:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 188, 212, 0.15);
+}
+
+.step-number {
+  background: linear-gradient(45deg, #00bcd4, #2196f3);
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 1rem;
+}
+
+.step-content h4 {
+  color: #64ffda;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.step-content p {
+  color: #e0e0e0;
+  text-align: center;
+}
+
+/* 页面导航 */
+.page-navigation {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+.nav-button {
+  padding: 0.8rem 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 30px;
+  color: #ffffff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+  backdrop-filter: blur(10px);
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.1);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0, 200, 255, 0.2);
+}
+
+.nav-button.prev {
+  background: linear-gradient(45deg, #00bcd4, #2196f3);
+  border-color: #00bcd4;
+}
+
+.nav-button.next {
+  background: linear-gradient(45deg, #2196f3, #00bcd4);
+  border-color: #2196f3;
+}
+
+.nav-button.prev:hover {
+  box-shadow: 0 8px 32px rgba(0, 188, 212, 0.4);
+}
+
+.nav-button.next:hover {
+  box-shadow: 0 8px 32px rgba(33, 150, 243, 0.4);
+}
+
+/* 响应式设计 */
+@media (max-width: 1024px) {
+  .video-workstation {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  
+  .principle-step:not(:last-child)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 768px) {
+  .video-processing-container {
+    padding: 1.5rem;
+  }
+  
+  .page-header h1 {
+    font-size: 2rem;
+  }
+  
+  .features-grid {
+    gap: 1.5rem;
+  }
+  
+  .video-workstation {
+    padding: 1.5rem;
+  }
+  
+  .principle-steps {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+  
+  .video-placeholder, .ai-vision-placeholder {
+    min-height: 300px;
+  }
+  
+  .upload-button, .play-button, .pause-button, .reset-button {
+    padding: 0.7rem 1.2rem;
+    margin: 0.3rem;
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-processing-container {
+    padding: 1rem;
+  }
+  
+  .page-header h1 {
+    font-size: 1.8rem;
+  }
+  
+  .video-placeholder, .ai-vision-placeholder {
+    min-height: 250px;
+  }
+  
+  .page-navigation {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .nav-button {
+    width: 100%;
+    max-width: 250px;
+    text-align: center;
+  }
+}

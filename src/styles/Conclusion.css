@@ -1,0 +1,130 @@
+.conclusion-container {
+  min-height: 100vh;
+  background-image: url('../utils/1.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 2rem;
+  position: relative;
+}
+
+.conclusion-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  z-index: 1;
+}
+
+.conclusion-text {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 2rem;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 15px;
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.conclusion-text p {
+  margin: 1rem 0;
+  font-size: 1.5rem;
+  line-height: 1.8;
+  color: #fff;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+               0 0 20px rgba(255, 255, 255, 0.6),
+               0 0 30px rgba(255, 255, 255, 0.4),
+               0 0 40px rgba(255, 105, 180, 0.5),
+               0 0 70px rgba(255, 105, 180, 0.3),
+               0 0 80px rgba(255, 105, 180, 0.2);
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.8),
+                 0 0 20px rgba(255, 255, 255, 0.6),
+                 0 0 30px rgba(255, 255, 255, 0.4),
+                 0 0 40px rgba(255, 105, 180, 0.5),
+                 0 0 70px rgba(255, 105, 180, 0.3),
+                 0 0 80px rgba(255, 105, 180, 0.2);
+  }
+  to {
+    text-shadow: 0 0 15px rgba(255, 255, 255, 1),
+                 0 0 25px rgba(255, 255, 255, 0.8),
+                 0 0 35px rgba(255, 255, 255, 0.6),
+                 0 0 50px rgba(255, 105, 180, 0.7),
+                 0 0 80px rgba(255, 105, 180, 0.5),
+                 0 0 90px rgba(255, 105, 180, 0.3);
+  }
+}
+
+.conclusion-navigation {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.nav-button {
+  padding: 0.8rem 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: none;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: bold;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(5px);
+  text-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+}
+
+.nav-button:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 5px 15px rgba(255, 255, 255, 0.3);
+}
+
+.nav-button.prev {
+  background: rgba(100, 149, 237, 0.7);
+}
+
+.nav-button.prev:hover {
+  background: rgba(100, 149, 237, 0.9);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+  .conclusion-text {
+    padding: 1.5rem;
+    margin: 0 1rem;
+  }
+  
+  .conclusion-text p {
+    font-size: 1.2rem;
+  }
+  
+  .conclusion-navigation {
+    flex-direction: column;
+    width: 100%;
+    max-width: 300px;
+  }
+  
+  .nav-button {
+    width: 100%;
+    text-align: center;
+  }
+}
